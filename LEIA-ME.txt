@@ -1,0 +1,21 @@
+ANALISADOR DE LINKS — DEPLOY WEB
+
+Para usar no celular sem instalar nada:
+1. Crie uma conta em um serviço de hospedagem Python, como Render.
+2. Envie estes arquivos para um repositório GitHub.
+3. No Render, crie um novo Web Service conectado ao repositório.
+4. Build command: pip install -r requirements.txt
+5. Start command: gunicorn app:app
+6. Após publicar, abra o endereço HTTPS gerado no celular ou PC.
+
+O aplicativo analisa passivamente respostas HTML públicas e redirecionamentos HTTP.
+Não executa JavaScript, não envia formulários, não resolve CAPTCHA e não contorna
+proteções. Alguns encurtadores usam etapas dinâmicas ou bloqueiam acessos automatizados,
+então os resultados podem ser parciais.
+
+SEGURANÇA:
+- Não cole links privados, links com tokens pessoais ou URLs de intranet.
+- O serviço faz requisições externas ao endereço informado; use apenas links que você
+  tem autorização para analisar.
+- Para uso público, hospede em ambiente controlado e considere adicionar autenticação,
+  limites de uso e logs mínimos.

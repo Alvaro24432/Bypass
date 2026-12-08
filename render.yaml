@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: analisador-links
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
